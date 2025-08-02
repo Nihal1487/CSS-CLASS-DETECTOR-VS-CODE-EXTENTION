@@ -1,0 +1,25 @@
+/* Another CSS file with some duplicate classes */
+.button {
+    /* This duplicates the button class from styles.css */
+    background-color: #28a745;
+    border: 1px solid #28a745;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.footer {
+    background-color: #f8f9fa;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #f4f4f4;
+    padding: 20px;
+}

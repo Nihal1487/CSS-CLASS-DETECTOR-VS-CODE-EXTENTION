@@ -1,0 +1,67 @@
+{
+  "name": "css-class-duplicate-detector",
+  "displayName": "CSS Class Duplicate Detector",
+  "description": "Detects duplicate CSS class names and warns when using existing classes in HTML",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cssClassDuplicateDetector.scanProject",
+        "title": "Scan Project for CSS Classes"
+      }
+    ],
+    "configuration": {
+      "title": "CSS Class Duplicate Detector",
+      "properties": {
+        "cssClassDuplicateDetector.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable CSS class duplicate detection"
+        },
+        "cssClassDuplicateDetector.includePatterns": {
+          "type": "array",
+          "default": [
+            "**/*.css",
+            "**/*.scss",
+            "**/*.less"
+          ],
+          "description": "File patterns to include when scanning for CSS classes"
+        },
+        "cssClassDuplicateDetector.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/build/**"
+          ],
+          "description": "File patterns to exclude when scanning for CSS classes"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {}
+}

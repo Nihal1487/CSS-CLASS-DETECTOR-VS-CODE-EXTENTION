@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test HTML for CSS Class Detector</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">
+</head>
+<body>
+    <!-- This should show duplicate warnings for header and button -->
+    <div class="header">
+        <div class="container">
+            <nav class="navigation">
+                <button class="button">Click me</button>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- This should show a warning for non-existent class -->
+        <div class="non-existent-class">
+            This class doesn't exist in any CSS file
+        </div>
+
+        <div class="card">
+            <h2>Test Card</h2>
+            <p>This card class exists and should not show warnings.</p>
+        </div>
+        <div class="card"></div>
+
+        <!-- Another non-existent class -->
+        <div class="another-missing-class">
+            Another missing class
+        </div>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Sidebar</h3>
+        <p>This sidebar class exists.</p>
+    </aside>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Test Site</p>
+        </div>
+    </footer>
+</body>
+</html>
